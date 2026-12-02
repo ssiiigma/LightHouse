@@ -113,7 +113,7 @@ public sealed class Prioritizer : IPrioritizer
         var limit = ConstraintChecker.DailyLimit(request.History.MedianCompletedPerDay);
         var constraints = ConstraintChecker.Evaluate(
             ordered.Select(i => new ConstraintTask(
-                i.Task.Id, i.Score, i.Layer1, i.Task.DeadlineUtc, i.Task.EstimatedMinutes)).ToList(),
+                i.Task.Id, i.Score, i.Layer1, i.Task.DeadlineUtc, i.Task.EstimatedMinutes, (int)i.Task.Priority)).ToList(),
             limit, now, request.Zone);
 
         return new PrioritizationResult(

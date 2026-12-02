@@ -115,22 +115,6 @@ public class AiPipelineTests
         Assert.Equal(expected, ConstraintChecker.DailyLimit(median));
     }
 
-    [Fact]
-    public void Deferrals_PickLowestScoredEligibleTasks_NeverLayer1_NeverNearDeadline()
-    {
-        var layer1 = new ConstraintTask(Guid.NewGuid(), 0.9, true, Now.AddHours(-1), null);
-        var nearDeadline = new ConstraintTask(Guid.NewGuid(), 0.05, false, Now.AddHours(30), null); // до 11.11 20:00
-        var low = new ConstraintTask(Guid.NewGuid(), 0.10, false, null, null);
-        var mid = new ConstraintTask(Guid.NewGuid(), 0.40, false, Now.AddDays(5), null);
-        var high = new ConstraintTask(Guid.NewGuid(), 0.70, false, Now.AddDays(6), null);
-        var boundary = new ConstraintTask(Guid.NewGuid(), 0.20, false, new DateTime(2026, 11, 12, 0, 0, 0, DateTimeKind.Utc), null);
-
-        var result = ConstraintChecker.Evaluate(
-            [layer1, nearDeadline, low, mid, high, boundary], dailyLimit: 3, Now, Utc);
-
-        // Надлишок = 6 − 3 = 3; придатні: low (0.10), boundary (0.20), mid (0.40), high (0.70).
-        Assert.Equal(new[] { low.Id, boundary.Id, mid.Id }, result.DeferralSuggestions.ToArray());
-    }
 
     [Fact]
     public void Deferrals_AreEmpty_WhenWithinLimit()

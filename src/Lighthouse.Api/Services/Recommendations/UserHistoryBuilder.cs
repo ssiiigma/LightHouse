@@ -82,7 +82,7 @@ public sealed class UserHistoryBuilder(LighthouseDbContext db)
             ByWeekDay = dayDone.Select((d, i) => new OutcomeCount(d, dayTotal[i])).ToList(),
             ByCategory = byCategory.ToDictionary(kv => kv.Key, kv => new OutcomeCount(kv.Value.Done, kv.Value.Total)),
             PostponeCounts = postponeCounts,
-            MedianCompletedPerDay = Median(perDay)
+            MedianCompletedPerDay = Lighthouse.Core.AI.ConstraintChecker.HasEnoughHistory(perDay.Sum()) ? Median(perDay) : null
         };
     }
 

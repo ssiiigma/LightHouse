@@ -18,6 +18,11 @@ public sealed class GoogleTokenValidator(IOptions<GoogleOptions> options, ILogge
 {
     public async Task<GoogleIdentity?> ValidateAsync(string idToken, CancellationToken ct)
     {
+        if (string.IsNullOrWhiteSpace(idToken))
+        {
+            return null;
+        }
+
         var audience = options.Value.ClientIds.Where(id => !string.IsNullOrWhiteSpace(id)).ToArray();
         if (audience.Length == 0)
         {
@@ -31,9 +36,11 @@ public sealed class GoogleTokenValidator(IOptions<GoogleOptions> options, ILogge
                 idToken, new GoogleJsonWebSignature.ValidationSettings { Audience = audience });
             return new GoogleIdentity(payload.Subject, payload.Email, payload.EmailVerified, payload.Name);
         }
-        catch (InvalidJwtException)
+        catch (Exception ex) when (ex is not (OperationCanceledException or HttpRequestException))
         {
-            return null; // токен не пройшов перевірку (вміст у журнал не пишемо)
+            // Некоректний або недійсний токен (зіпсований формат, підпис, строк дії, аудиторія): вміст у журнал не пишемо.
+            logger.LogInformation("A Google ID token was rejected ({Type}).", ex.GetType().Name);
+            return null;
         }
     }
 }
