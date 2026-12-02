@@ -1,0 +1,9 @@
+# Необов'язково: серверні push-сповіщення (Firebase). Запуск:
+#   docker compose -f docker-compose.yml -f docker-compose.firebase.yml up -d
+# У .env має бути FIREBASE_SERVICE_ACCOUNT=<повний шлях до JSON-ключа service account>
+services:
+  api:
+    environment:
+      Firebase__ServiceAccountPath: /run/secrets/firebase-service-account.json
+    volumes:
+      - ${FIREBASE_SERVICE_ACCOUNT}:/run/secrets/firebase-service-account.json:ro

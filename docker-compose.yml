@@ -18,14 +18,14 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
-
+      
   mailpit:
     image: axllent/mailpit:latest
     container_name: lighthouse-mailpit
     restart: unless-stopped
     ports:
-      - "8025:8025"   # веб-інтерфейс перегляду листів
-      - "1025:1025"   # SMTP
+      - "8025:8025"
+      - "1025:1025"
 
   api:
     build:
@@ -33,7 +33,6 @@ services:
       dockerfile: src/Lighthouse.Api/Dockerfile
     container_name: lighthouse-api
     restart: unless-stopped
-    Firebase__ServiceAccountPath: /run/secrets/firebase-service-account.json
     depends_on:
       db:
         condition: service_healthy
@@ -48,13 +47,12 @@ services:
       DataProtection__KeysPath: /var/keys
       Smtp__Host: mailpit
       Smtp__Port: "1025"
-      App__PublicBaseUrl: http://localhost:8080
+      App__PublicBaseUrl: http://localhost:5080
       Google__WebClientSecret: ${GOOGLE_WEB_CLIENT_SECRET:-}
     ports:
-      - "8080:8080"
+      - "5080:8080"
     volumes:
       - dp-keys:/var/keys
-      - ${FIREBASE_SERVICE_ACCOUNT:-/dev/null}:/run/secrets/firebase-service-account.json:ro
 
 volumes:
   mssql-data:

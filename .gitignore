@@ -40,3 +40,7 @@ obj/
 **/.DS_Store
 dump.sh
 *.DotSettings.user
+
+coverage-results/
+coverage-report/
+perf-results.txt
