@@ -264,6 +264,11 @@
     <data name="Calendar_NotConnectedError" xml:space="preserve"><value>The calendar is not connected. Connect it first.</value></data>
     <data name="Calendar_SyncFailed" xml:space="preserve"><value>Could not sync the calendar. Please try again later.</value></data>
     <data name="Form_CategoryHeader" xml:space="preserve"><value>Category</value></data>
+    <data name="Group_Medium" xml:space="preserve"><value>Medium priority</value></data>
+    <data name="Group_Low" xml:space="preserve"><value>Low priority</value></data>
+    <data name="Form_Duration" xml:space="preserve"><value>Duration</value></data>
+    <data name="Duration_HoursShort" xml:space="preserve"><value>h</value></data>
+    <data name="Duration_MinutesShort" xml:space="preserve"><value>min</value></data>
     <data name="Calendar_PendingChanges" xml:space="preserve"><value>Task changes have not been uploaded yet. Check your connection and try again.</value></data>
     <data name="Notif_Digest" xml:space="preserve"><value>Daily digest (morning)</value></data>
     <data name="Notif_Smart" xml:space="preserve"><value>Smart reminders</value></data>

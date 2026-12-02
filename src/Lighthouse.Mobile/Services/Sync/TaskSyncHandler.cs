@@ -134,8 +134,8 @@ public sealed class TaskSyncHandler(IApiClient api, ILocalDB localDb) : IEntityS
         row.Priority = dto.Priority;
         row.CategoryId = dto.CategoryId;
         row.ReminderAtUtc = dto.ReminderAtUtc;
-        row.CompletedAtUtc = dto.CompletedAtUtc;
         row.EstimatedMinutes = dto.EstimatedMinutes;
+        row.CompletedAtUtc = dto.CompletedAtUtc;
         row.UpdatedAtUtc = dto.UpdatedAtUtc;
         row.ServerModifiedAtUtc = dto.ServerModifiedAtUtc;
         row.IsDeleted = false;

@@ -1,10 +1,10 @@
-﻿namespace Lighthouse.Mobile.Services.Api;
+namespace Lighthouse.Mobile.Services.Api;
 
 /// <summary>
-/// Базова адреса API. Емулятор Android звертається до хоста через 10.0.2.2 (псевдо-адреса localhost
-/// комп'ютера). Для фізичного телефону замініть на IP комп'ютера в локальній мережі (http://192.168.x.x:5080).
+/// Базова адреса API. Задається під час збірки параметром <c>-p:ApiBaseUrl=…</c> (див. <see cref="ApiEndpoint"/>);
+/// без параметра емулятор Android звертається до комп'ютера через 10.0.2.2.
 /// </summary>
 public static class ApiOptions
 {
-    public const string BaseUrl = "http://10.0.2.2:5080/";
+    public static readonly string BaseUrl = ApiEndpoint.Resolve();
 }

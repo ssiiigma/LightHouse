@@ -48,6 +48,8 @@ public sealed class TaskModel
     {
         TaskPriority.Critical => Red,
         TaskPriority.High => Amber,
+        TaskPriority.Medium => Blue,
+        TaskPriority.Low => Green,
         _ => Blue
     };
 

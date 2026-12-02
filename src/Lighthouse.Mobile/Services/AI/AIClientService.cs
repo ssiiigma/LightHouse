@@ -70,19 +70,30 @@ public sealed class AIClientService(
     {
         AdviceStore.Suppress(item.Id, item.Kind == AdviceKind.Reschedule ? SuppressionLong : SuppressionShort);
 
-        if (item.Kind == AdviceKind.Focus
-            && item.RecommendationKey is { } key
-            && Guid.TryParse(key, out var keyId))
+        if (item.Kind != AdviceKind.Focus)
         {
-            var payload = JsonSerializer.Serialize(
-                new FeedbackRequest(key, applied ? RecommendationAction.Accepted : RecommendationAction.Rejected),
-                AppJson.Options);
+            return;
+        }
 
-            var db = await localDb.GetConnectionAsync();
+        var action = applied ? RecommendationAction.Accepted : RecommendationAction.Rejected;
+        var db = await localDb.GetConnectionAsync();
+
+        if (item.RecommendationKey is { } key && Guid.TryParse(key, out var keyId))
+        {
+            var payload = JsonSerializer.Serialize(new FeedbackRequest(key, action), AppJson.Options);
             await db.RunInTransactionAsync(tx =>
                 OutboxStore.Enqueue(tx, EntityTypes.Feedback, keyId, OutboxStore.Put, payload));
-            sync.RequestSync();
         }
+        else if (item.TaskIds.Count > 0)
+        {
+            // Порада з офлайн-евристики не має ключа: сервер видасть його під час надсилання (див. FeedbackSyncHandler).
+            var taskId = item.TaskIds[0];
+            var payload = JsonSerializer.Serialize(new TaskFeedbackPayload(taskId, action), AppJson.Options);
+            await db.RunInTransactionAsync(tx =>
+                OutboxStore.Enqueue(tx, EntityTypes.Feedback, taskId, OutboxStore.Put, payload));
+        }
+
+        sync.RequestSync();
     }
 
     // ---------- Ранжування ----------

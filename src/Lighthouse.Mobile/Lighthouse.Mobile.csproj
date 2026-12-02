@@ -73,4 +73,15 @@
         <GoogleServicesJson Include="Platforms\Android\google-services.json" />
     </ItemGroup>
 
+
+	<!-- Адреса сервера для збірки: dotnet build/publish -p:ApiBaseUrl=http://192.168.1.15:5080/ -->
+	<PropertyGroup>
+		<ApiBaseUrl Condition="'$(ApiBaseUrl)' == ''">http://10.0.2.2:5080/</ApiBaseUrl>
+	</PropertyGroup>
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>ApiBaseUrl</_Parameter1>
+			<_Parameter2>$(ApiBaseUrl)</_Parameter2>
+		</AssemblyAttribute>
+	</ItemGroup>
 </Project>

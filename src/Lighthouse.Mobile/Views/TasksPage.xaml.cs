@@ -25,11 +25,16 @@ public partial class TasksPage : ContentPage
         _viewModel.Detach();
     }
 
-    private async void OnTaskTapped(object? sender, TappedEventArgs e)
+    private async void OnTaskTapped(object sender, TappedEventArgs e)
     {
-        if ((sender as BindableObject)?.BindingContext is TaskModel task)
+        if ((sender as BindableObject)?.BindingContext is not TaskModel task) return;
+        try
         {
-            await _viewModel.OpenAsync(task);
+            await Shell.Current.GoToAsync($"{nameof(TaskEditPage)}?id={task.Id}");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[NAV] {ex}");
         }
     }
 

@@ -55,7 +55,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         Preferences.Default.Set(PreferenceKey, language);
         ApplyCulture();
 
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Language)));
     }
 

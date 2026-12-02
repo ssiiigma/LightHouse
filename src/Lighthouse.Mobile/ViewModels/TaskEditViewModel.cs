@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -6,6 +7,8 @@ using Lighthouse.Mobile.Localization;
 using Lighthouse.Mobile.Models;
 using Lighthouse.Mobile.Services.Tasks;
 using Lighthouse.Shared.Enums;
+using System.Globalization;
+using Lighthouse.Shared.Scheduling;
 
 namespace Lighthouse.Mobile.ViewModels;
 
@@ -64,6 +67,15 @@ public sealed partial class TaskEditViewModel(ITaskSvc tasks, LocalizationServic
 
     [ObservableProperty]
     private string _estimate = string.Empty;
+    
+    [ObservableProperty]
+    private string _estimateHours = string.Empty;
+
+    [ObservableProperty]
+    private string _estimateMinutesPart = string.Empty;
+
+    private static int? Digits(string? text) =>
+        int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var value) ? value : null;
 
     [ObservableProperty]
     private CategoryModel? _selectedCategory;
@@ -217,6 +229,9 @@ public sealed partial class TaskEditViewModel(ITaskSvc tasks, LocalizationServic
 
             minutes = parsed;
         }
+        
+        // Тривалість береться з двох полів «год» і «хв»; старе поле Estimate більше не використовується.
+        minutes = DurationMath.Combine(Digits(EstimateHours), Digits(EstimateMinutesPart));
 
         var model = new TaskModel
         {
@@ -271,6 +286,13 @@ public sealed partial class TaskEditViewModel(ITaskSvc tasks, LocalizationServic
             Description = model.Description ?? string.Empty;
             Priority = model.Priority;
             Estimate = model.EstimatedMinutes?.ToString() ?? string.Empty;
+            
+            if (model.EstimatedMinutes is { } estimated and > 0)
+            {
+                var (estimatedHours, estimatedMinutes) = DurationMath.Split(estimated);
+                EstimateHours = estimatedHours.ToString(CultureInfo.InvariantCulture);
+                EstimateMinutesPart = estimatedMinutes.ToString(CultureInfo.InvariantCulture);
+            }
 
             if (model.DeadlineUtc is { } deadline)
             {

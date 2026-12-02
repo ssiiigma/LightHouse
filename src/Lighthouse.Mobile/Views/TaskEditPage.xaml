@@ -153,6 +153,25 @@
                                              IsVisible="{Binding CategoryInfo, Converter={StaticResource StringToBoolConverter}}" />
                     </VerticalStackLayout>
                 </Border>
+                
+                <!-- Орієнтовна тривалість -->
+                <Border Style="{StaticResource CardBorder}" Padding="16,14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{loc:Translate Form_Duration}" FontFamily="DMSansMedium" VerticalOptions="Center" />
+                        <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center" HorizontalOptions="End">
+                            <Border Style="{StaticResource FieldBorder}" WidthRequest="64">
+                                <Entry Text="{Binding EstimateHours}" Placeholder="0" Keyboard="Numeric" MaxLength="2"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                            <Label Text="{loc:Translate Duration_HoursShort}" VerticalOptions="Center" TextColor="{StaticResource Muted}" />
+                            <Border Style="{StaticResource FieldBorder}" WidthRequest="64">
+                                <Entry Text="{Binding EstimateMinutesPart}" Placeholder="0" Keyboard="Numeric" MaxLength="2"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                            <Label Text="{loc:Translate Duration_MinutesShort}" VerticalOptions="Center" TextColor="{StaticResource Muted}" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
 
                 <!-- Підзавдання -->
                 <Border Style="{StaticResource CardBorder}" Padding="8,14">

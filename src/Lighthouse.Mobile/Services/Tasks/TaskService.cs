@@ -247,8 +247,8 @@ public sealed class TaskService(ILocalDB localDb, ISyncSvc sync) : ITaskSvc
             row.Priority = model.Priority;
             row.CategoryId = model.CategoryId;
             row.ReminderAtUtc = Utc.Ensure(model.ReminderAtUtc);
-            row.CompletedAtUtc = Utc.Ensure(model.CompletedAtUtc);
             row.EstimatedMinutes = model.EstimatedMinutes;
+            row.CompletedAtUtc = Utc.Ensure(model.CompletedAtUtc);
             row.IsDeleted = false;
             row.UpdatedAtUtc = now;
             row.SyncState = SyncState.Pending;

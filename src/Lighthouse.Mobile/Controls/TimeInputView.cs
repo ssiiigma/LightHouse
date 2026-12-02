@@ -73,9 +73,57 @@ public sealed class TimeInputView : ContentView
     {
         var time = Time ?? TimeSpan.Zero;
         _updating = true;
-        _hour.SelectedIndex = time.Hours;
-        _minute.SelectedIndex = time.Minutes;
-        _updating = false;
+        try
+        {
+            // Не чіпаємо SelectedIndex, поки Picker не прикріплений до дерева:
+            // на Android це може генерувати зайві SelectedIndexChanged і гальмувати створення.
+            if (_hour.Handler is not null)
+            {
+                _hour.SelectedIndex = time.Hours;
+            }
+            else
+            {
+                _pendingHour = time.Hours;
+            }
+
+            if (_minute.Handler is not null)
+            {
+                _minute.SelectedIndex = time.Minutes;
+            }
+            else
+            {
+                _pendingMinute = time.Minutes;
+            }
+        }
+        finally
+        {
+            _updating = false;
+        }
+    }
+
+    private int? _pendingHour;
+    private int? _pendingMinute;
+
+// Додайте в конструктор після Content = grid; SyncFromTime();
+// обробник, що застосує відкладені значення, коли Picker з'явиться в дереві:
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        if (Handler is not null)
+        {
+            _updating = true;
+            try
+            {
+                if (_pendingHour is int h) _hour.SelectedIndex = h;
+                if (_pendingMinute is int m) _minute.SelectedIndex = m;
+            }
+            finally
+            {
+                _updating = false;
+            }
+            _pendingHour = null;
+            _pendingMinute = null;
+        }
     }
 
     private static Picker CreatePicker(List<string> items) => new()

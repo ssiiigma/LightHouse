@@ -19,6 +19,7 @@ public partial class WelcomePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        Lighthouse.Mobile.Infrastructure.StartupTimer.MarkReady("welcome");
         StartAnimation();
         await _viewModel.CheckSessionAsync();
     }

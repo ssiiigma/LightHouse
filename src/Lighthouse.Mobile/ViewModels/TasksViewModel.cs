@@ -174,7 +174,8 @@ public sealed partial class TasksViewModel(
         Groups.Clear();
         AddGroup("Group_Critical", "#E05C5C", ordered.Where(t => t.Priority == TaskPriority.Critical));
         AddGroup("Group_High", "#E8A23A", ordered.Where(t => t.Priority == TaskPriority.High));
-        AddGroup("Group_Normal", "#5B9BD5", ordered.Where(t => t.Priority is TaskPriority.Medium or TaskPriority.Low));
+        AddGroup("Group_Medium", "#5B9BD5", ordered.Where(t => t.Priority == TaskPriority.Medium));
+        AddGroup("Group_Low", "#4CAF7D", ordered.Where(t => t.Priority == TaskPriority.Low));
 
         EmptyText = hiddenCompleted > 0
             ? loc.Get("Tasks_NoActive", hiddenCompleted)
@@ -261,6 +262,12 @@ public sealed partial class TasksViewModel(
         if (status == SyncStatus.Error)
         {
             _ = ShowErrorDetailAsync();
+        }
+        
+        if (status == SyncStatus.Idle)
+        {
+            // Синхронізація завершилась: сервер уже знає про зміни, тож оновлюємо поради (ліміт доби, нестача часу, відгуки).
+            MainThread.BeginInvokeOnMainThread(() => _ = Banner.RefreshAsync(force: true));
         }
     }
 
